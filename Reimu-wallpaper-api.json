@@ -1,0 +1,182 @@
+{
+  "5": {
+    "inputs": {
+      "batch_size": 1,
+      "height": 864,
+      "width": 1536
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "3": {
+    "inputs": {
+      "positive": [
+        "19",
+        0
+      ],
+      "model": [
+        "802",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "add_noise": "enable",
+      "noise_seed": 1103202601,
+      "return_with_leftover_noise": "disable",
+      "negative": [
+        "22",
+        0
+      ],
+      "sampler_name": "dpmpp_2m_sde_gpu",
+      "end_at_step": 10000,
+      "steps": 24,
+      "scheduler": "sgm_uniform",
+      "start_at_step": 0,
+      "cfg": 5
+    },
+    "class_type": "KSamplerAdvanced"
+  },
+  "10": {
+    "inputs": {
+      "sage_attention": "auto",
+      "model": [
+        "9",
+        0
+      ],
+      "allow_compile": true
+    },
+    "class_type": "PathchSageAttentionKJ"
+  },
+  "26": {
+    "inputs": {
+      "vae": [
+        "17",
+        0
+      ],
+      "samples": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "65": {
+    "inputs": {
+      "sampling": "flow",
+      "shift": 2.5,
+      "model": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow"
+  },
+  "801": {
+    "inputs": {
+      "lora_name": "nyaliaX2_anima3.safetensors",
+      "model": [
+        "67",
+        0
+      ],
+      "strength_model": 0.65
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "9": {
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "anima-base-v1.0.safetensors"
+    },
+    "class_type": "UNETLoader"
+  },
+  "802": {
+    "inputs": {
+      "lora_name": "chen-bin_V3.9.safetensors",
+      "model": [
+        "801",
+        0
+      ],
+      "strength_model": 0.9
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "22": {
+    "inputs": {
+      "text": "worst quality, low quality, blurry, jpeg artifacts, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, duplicate person, distorted face, cropped head, text, watermark, signature, nudity, underwear, revealing clothes, nsfw",
+      "clip": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "66": {
+    "inputs": {
+      "model": [
+        "65",
+        0
+      ],
+      "multiplier": 0.7
+    },
+    "class_type": "RescaleCFG"
+  },
+  "15": {
+    "inputs": {
+      "type": "stable_diffusion",
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "900": {
+    "inputs": {
+      "crop": "disabled",
+      "height": 1080,
+      "image": [
+        "26",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1920
+    },
+    "class_type": "ImageScale"
+  },
+  "67": {
+    "inputs": {
+      "use_zero_init": true,
+      "zero_init_steps": 0,
+      "model": [
+        "66",
+        0
+      ]
+    },
+    "class_type": "CFGZeroStarAndInit"
+  },
+  "19": {
+    "inputs": {
+      "text": "masterpiece, best quality, highres, anime illustration, hakurei reimu, touhou project, solo, fully clothed, elegant red and white shrine maiden outfit, long red skirt, detached white sleeves with red trim, yellow neck ribbon, large red hair bow with white frills, long dark brown hair, warm brown eyes, gentle confident smile, standing on the right third of a panoramic composition, holding a wooden gohei with white paper streamers, natural graceful hands, wind flowing through hair and sleeves, Hakurei Shrine at sunset, ancient vermilion torii gate, stone lanterns, cherry blossom branches framing the upper corners, drifting pink petals, distant layered mountains, subtle golden sacred particles, warm golden rim lighting, lavender and rose sky, tranquil magical atmosphere, refined clean lineart, richly detailed fabric, beautiful cinematic lighting, balanced anatomy, wide landscape desktop wallpaper, uncluttered atmospheric scenery on the left half, no text, no watermark",
+      "clip": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "52": {
+    "inputs": {
+      "images": [
+        "900",
+        0
+      ],
+      "filename_prefix": "Reimu_Wallpaper/Hakurei_Sunset"
+    },
+    "class_type": "SaveImage"
+  },
+  "17": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+  }
+}
